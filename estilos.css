@@ -1,0 +1,249 @@
+/* Asombro · estilos compartidos
+   Noche: la portada. Día: las páginas de lectura (legales). */
+
+@font-face {
+  font-family: "Literata";
+  src: url("/fuentes/literata.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/fuentes/literata-italica.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --noche: #17213b;      /* azul de madrugada */
+  --noche-hondo: #111a30;
+  --hilo: #5d6c8f;       /* las líneas que conectan */
+  --estrella: #c9d2e6;
+  --papel: #f1ebdd;      /* texto claro sobre la noche */
+  --llama: #f08a3c;      /* la vela del avatar */
+  --dia: #eef1f6;        /* fondo de lectura */
+  --tinta: #1b2340;
+  --tinta-suave: #4a5675;
+  --enlace: #a9481a;     /* llama oscurecida para contraste sobre el día */
+
+  --serif: "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --medida: 36rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--llama); outline-offset: 3px; border-radius: 2px; }
+
+.salto {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--llama);
+  color: var(--noche-hondo);
+  z-index: 10;
+}
+.salto:focus { top: 1rem; }
+
+/* ---------- Portada: noche ---------- */
+
+.noche {
+  background: var(--noche);
+  color: var(--papel);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.portada {
+  flex: 1;
+  width: min(100% - 2.5rem, 68rem);
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.portada__texto { max-width: var(--medida); }
+
+.marca {
+  margin: 0 0 1.25rem;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72;
+}
+
+.entradilla {
+  margin: 0 0 1.5rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.tesis {
+  margin: 0 0 2.25rem;
+  font-style: italic;
+  color: var(--estrella);
+}
+
+.promesa {
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--hilo);
+}
+.promesa li { padding: 0.2rem 0 0.2rem 1.1rem; }
+.promesa li + li { margin-top: 0.35rem; }
+
+.ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  background: var(--llama);
+  color: var(--noche-hondo);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ver:hover { background: #f59c55; }
+.ver svg { width: 1.1rem; height: 1.1rem; }
+
+.pronto {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--estrella);
+}
+
+/* La constelación */
+
+.cielo { width: 100%; height: auto; display: block; overflow: visible; }
+.cielo .hilo { stroke: var(--hilo); stroke-width: 1; fill: none; }
+.cielo .hilo--vela { stroke: var(--llama); stroke-opacity: 0.55; }
+.cielo .estrella { fill: var(--estrella); }
+.cielo .tema {
+  fill: var(--estrella);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+}
+.cielo .vela { fill: var(--llama); }
+.cielo .halo { fill: var(--llama); opacity: 0.16; }
+.cielo .tema--vela { fill: var(--papel); font-style: normal; font-size: 17px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cielo .hilo {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: trazar 2.6s ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 300ms);
+  }
+  .cielo .halo { animation: latir 4.5s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+@keyframes latir { 50% { opacity: 0.28; transform: scale(1.15); } }
+
+/* Pie compartido */
+
+.pie {
+  width: min(100% - 2.5rem, 68rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.noche .pie { border-top: 1px solid rgba(93, 108, 143, 0.5); color: var(--estrella); }
+.pie ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.pie p { margin: 0; }
+
+/* ---------- Páginas de lectura: día ---------- */
+
+.dia {
+  background: var(--dia);
+  color: var(--tinta);
+}
+
+.cabecera {
+  width: min(100% - 2.5rem, var(--medida));
+  margin: 0 auto;
+  padding: 2rem 0 0;
+}
+.cabecera a {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.cabecera a::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--llama);
+  vertical-align: 0.15em;
+}
+
+.lectura {
+  width: min(100% - 2.5rem, var(--medida));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+  line-height: 1.7;
+}
+.lectura h1 {
+  margin: 0 0 0.4rem;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 60;
+}
+.lectura .fecha { margin: 0 0 2.5rem; color: var(--tinta-suave); font-style: italic; }
+.lectura h2 {
+  margin: 2.6rem 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.lectura p, .lectura ul, .lectura ol { margin: 0 0 1rem; }
+.lectura li + li { margin-top: 0.35rem; }
+.lectura a { color: var(--enlace); }
+.lectura .aparte {
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--llama);
+  background: rgba(240, 138, 60, 0.08);
+}
+
+.dia .pie { border-top: 1px solid #cdd4e1; color: var(--tinta-suave); width: min(100% - 2.5rem, var(--medida)); }
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 860px) {
+  .portada { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.5rem; }
+  .portada__cielo { order: -1; max-width: 30rem; }
+  .pie { flex-direction: column; }
+}
