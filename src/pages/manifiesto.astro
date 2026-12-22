@@ -1,0 +1,47 @@
+---
+// BORRADOR: texto propuesto por Claude el 21 dic 2026. La última palabra es de Jorge.
+import Base from '../layouts/Base.astro';
+import Carta from '../components/Carta.astro';
+import { AUTOR, migas } from '../lib/datos';
+const descripcion = 'Asombro vivo: gente que se asombra, pregunta antes de opinar y comparte lo que aprende. El manifiesto de Asombro y quién está detrás.';
+const principios = [
+  ['Preguntamos antes de opinar.', 'Una buena pregunta dura más que una respuesta rápida, y suele llevar más lejos.'],
+  ['Celebramos lo que no sabemos.', 'El asombro empieza justo donde se acaba lo que creíamos saber.'],
+  ['Todo está conectado.', 'Un poeta, una neurocientífica y un filósofo griego a menudo están hablando de lo mismo. Nos gusta presentarlos.'],
+  ['Rigor y alegría.', 'Contamos lo que se puede comprobar, con sus fuentes. Y lo contamos con ganas, que lo uno no quita lo otro.'],
+  ['Lo que aprendemos, lo compartimos.', 'En la sobremesa, en la carta, donde haga falta. El conocimiento que no se comparte se aburre.'],
+  ['Asombro, ganas y gracias.', 'Asombrarse es mirar. Las ganas, moverse. Y dar las gracias, la mejor manera de estar vivo.'],
+];
+---
+<Base titulo="Asombro vivo · Manifiesto" descripcion={descripcion} esquema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Asombro vivo', description: descripcion, author: AUTOR }, migas([['Inicio', '/'], ['Manifiesto', '/manifiesto/']])]}>
+  <section class="franja sobre-oscuro" style="background: var(--tinta); color: var(--crema);">
+    <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 24px;">
+      <p class="etiqueta" style="margin: 0; color: var(--oro);">Manifiesto</p>
+      <h1 class="titulo-grande" style="font-size: clamp(56px, 9vw, 104px);">Asombro vivo</h1>
+      <p class="entradilla">Somos gente que se asombra.</p>
+      <p style="margin: 0; font-size: 21px;">Hace unos siglos, asombrarse daba miedo: asombrar venía de la sombra y significaba espantar. Con el tiempo, aquel miedo se nos convirtió en maravilla. Nosotros elegimos la maravilla. Mirar arriba, quedarnos un rato con una pregunta y salir con más ganas de las que teníamos al entrar.</p>
+    </div>
+  </section>
+  <section class="franja" style="background: var(--crema);" aria-labelledby="principios">
+    <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 28px;">
+      <h2 id="principios" class="titulo-medio">En qué creemos</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px;">
+        {principios.map(([titulo, texto], i) => (
+          <li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px;">
+            <span style="font-size: 44px; font-weight: 900; line-height: 1; color: var(--fuego);">{i + 1}</span>
+            <div><p style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2;">{titulo}</p><p style="margin: 6px 0 0; font-size: 20px;">{texto}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="franja" style="background: var(--yema);" aria-labelledby="quien">
+    <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 18px;">
+      <h2 id="quien" class="titulo-medio">Quién está detrás</h2>
+      <!-- Aquí irá la foto de Jorge cuando la tengamos. -->
+      <p style="margin: 0; font-size: 21px;">Asombro lo investiga, lo escribe y lo cuenta a cámara Jorge Vázquez, extremeño de Cáceres. Lee filosofía, ciencia e historia, elige los poemas y las canciones que conectan cada tema, y cada dos semanas se sienta a contar uno de los grandes temas del ser humano: el asombro, la libertad, el aburrimiento, y los que vienen.</p>
+      <p style="margin: 0; font-size: 21px;">Asombro vivo es todo lo demás: la gente que mira, pregunta y comparte. O sea, tú.</p>
+    </div>
+  </section>
+  <Carta />
+</Base>

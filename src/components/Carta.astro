@@ -1,0 +1,12 @@
+---
+import Alta from './Alta.astro';
+interface Props { id?: string }
+const { id = 'correo-carta' } = Astro.props;
+---
+<section class="franja sobre-oscuro" style="background: var(--noche); color: var(--crema);" aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center;">
+    <h2 class="titulo-grande" id={`${id}-titulo`}>La carta de Asombro</h2>
+    <p style="margin: 0; font-size: 22px; line-height: 1.5;">Una carta a la semana. Cuando hay episodio nuevo, te lo contamos de otra forma. La semana siguiente, una palabra, una historia para la sobremesa y una invitación.</p>
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center;"><Alta id={id} /></div>
+  </div>
+</section>

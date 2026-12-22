@@ -1,0 +1,23 @@
+---
+// Vídeo de YouTube que solo carga al pulsar: sin cookies ni rastreo hasta entonces.
+interface Props { id: string; titulo: string; portada?: string }
+const { id, titulo, portada = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` } = Astro.props;
+---
+<div class="video" data-video={id}>
+  <img src={portada} alt="" loading="lazy" width="1280" height="720">
+  <button type="button" aria-label={`Ver «${titulo}» en YouTube`}>
+    <span class="play" aria-hidden="true"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M2 2 L28 17 L2 32 Z" fill="#1F1A3A"/></svg></span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.video[data-video]').forEach((caja) => {
+    caja.querySelector('button')?.addEventListener('click', () => {
+      const marco = document.createElement('iframe');
+      marco.src = `https://www.youtube-nocookie.com/embed/${caja.dataset.video}?autoplay=1&rel=0`;
+      marco.title = caja.querySelector('button')?.getAttribute('aria-label') ?? 'Vídeo';
+      marco.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      marco.allowFullscreen = true;
+      caja.replaceChildren(marco);
+    });
+  });
+</script>

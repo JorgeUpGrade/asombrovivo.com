@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Carta from '../../components/Carta.astro';
+import { palabras, episodios, migas } from '../../lib/datos';
+
+export async function getStaticPaths() {
+  return (await palabras()).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const ep = (await episodios()).find((e) => e.id === d.episodio);
+const otras = (await palabras()).filter((o) => o.id !== p.id).slice(0, 6);
+const nombre = d.palabra.charAt(0).toUpperCase() + d.palabra.slice(1);
+const completa = `De dónde viene la palabra ${d.palabra}: ${d.origen}. ${d.antes}`;
+const descripcion = completa.length > 155 ? `${completa.slice(0, 152).replace(/\s+\S*$/, '')}…` : completa;
+const esquema = [
+  {
+    '@context': 'https://schema.org', '@type': 'DefinedTerm', name: d.palabra, description: `${d.origen}. ${d.antes} ${d.ahora}`, inLanguage: 'es',
+    url: `https://asombrovivo.com/palabras/${p.id}/`,
+    inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Palabras que esconden otra', url: 'https://asombrovivo.com/palabras/' },
+  },
+  migas([['Inicio', '/'], ['Palabras', '/palabras/'], [nombre, `/palabras/${p.id}/`]]),
+];
+---
+<Base titulo={`${nombre}: de dónde viene la palabra · Asombro`} descripcion={descripcion} tipo="article" esquema={esquema}>
+  <article>
+    <header class="franja" style="background: var(--rosa); color: var(--granate);">
+      <div class="contenedor" style="display: flex; flex-direction: column; gap: 14px;">
+        <p class="etiqueta" style="margin: 0;"><a href="/palabras/">Palabras que esconden otra</a></p>
+        <h1 style="margin: 0; font-size: clamp(64px, 12vw, 150px); line-height: 1; font-weight: 900; font-style: italic; font-variation-settings: 'opsz' 144; color: var(--tinta); overflow-wrap: anywhere;">{d.division || d.palabra}</h1>
+        <p class="etiqueta" style="margin: 0; font-size: 16px;">{d.origen}</p>
+        <dl style="margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 22px; max-width: 760px;">
+          <dt style="font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding-top: 6px;">Antes</dt><dd style="margin: 0; font-style: italic;">{d.antes}</dd>
+          <dt style="font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding-top: 6px;">Ahora</dt><dd style="margin: 0; font-style: italic;">{d.ahora}</dd>
+        </dl>
+      </div>
+    </header>
+    <section class="franja" style="background: var(--crema);">
+      <div class="contenedor estrecho prosa">
+        <Content />
+        {ep && <p style="margin-top: 32px;"><a class="boton boton-lleno" href={`/episodios/${ep.id}/`}>Sale en Asombro Nº {ep.data.numero}: {ep.data.titulo}</a></p>}
+      </div>
+    </section>
+  </article>
+  <section class="franja" style="background: var(--papel);" aria-labelledby="otras">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 24px;">
+      <h2 id="otras" class="titulo-medio" style="font-size: 32px;">Otras palabras</h2>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px;">
+        {otras.map((o) => <li><a class="boton" href={`/palabras/${o.id}/`}>{o.data.palabra}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <Carta />
+</Base>

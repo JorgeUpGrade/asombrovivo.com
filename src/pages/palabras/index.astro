@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Carta from '../../components/Carta.astro';
+import { palabras, migas } from '../../lib/datos';
+const lista = await palabras();
+const descripcion = 'De dónde vienen las palabras: asombro, entusiasmo, aburrir, escuela y otras que esconden otra. El glosario de etimologías de Asombro.';
+const esquema = [
+  {
+    '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Palabras que esconden otra', description: descripcion, inLanguage: 'es',
+    hasDefinedTerm: lista.map((p) => ({ '@type': 'DefinedTerm', name: p.data.palabra, url: `https://asombrovivo.com/palabras/${p.id}/` })),
+  },
+  migas([['Inicio', '/'], ['Palabras', '/palabras/']]),
+];
+---
+<Base titulo="Palabras que esconden otra: etimologías · Asombro" descripcion={descripcion} esquema={esquema}>
+  <section class="franja" style="background: var(--rosa); color: var(--granate);">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 36px;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <h1 class="titulo-grande">Palabras que esconden otra</h1>
+        <p class="entradilla" style="max-width: 760px;">Las etimologías son el deporte de aventura favorito de Asombro. Cada palabra guarda dentro otra más antigua, y a veces lo que dice es lo contrario de lo que decía.</p>
+      </div>
+      <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));">
+        {lista.map((p) => (
+          <a class="tarjeta tarjeta-borde" href={`/palabras/${p.id}/`} style="min-height: 210px; gap: 12px;">
+            <span style="font-size: 25px; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere;">{p.data.palabra}</span>
+            <span style="font-family: var(--mono); font-size: 14px;">{p.data.origen}</span>
+            <p style="font-style: italic;">{p.data.antes}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Carta />
+</Base>

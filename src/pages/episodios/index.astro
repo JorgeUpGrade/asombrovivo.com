@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Carta from '../../components/Carta.astro';
+import { episodios, temas, portada, minutos, migas } from '../../lib/datos';
+const eps = await episodios();
+const lista = await temas();
+// Temas en el orden del episodio más reciente de cada uno.
+const grupos = lista
+  .map((t) => ({ t, eps: eps.filter((e) => e.data.tema === t.id) }))
+  .filter((g) => g.eps.length)
+  .sort((a, b) => b.eps[0].data.orden - a.eps[0].data.orden);
+const descripcion = 'Todos los episodios de Asombro, el videopodcast sobre el asombro, la libertad, el aburrimiento y los grandes temas del ser humano.';
+---
+<Base titulo="Episodios · Asombro" descripcion={descripcion} esquema={migas([['Inicio', '/'], ['Episodios', '/episodios/']])}>
+  <section class="franja" style="background: var(--yema);">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 18px;">
+      <h1 class="titulo-grande">Episodios</h1>
+      <p class="entradilla" style="max-width: 720px;">Cada dos semanas, un gran tema del ser humano contado con filosofía, ciencia e historia. Los temas grandes van en dos o tres partes.</p>
+    </div>
+  </section>
+  {grupos.map(({ t, eps }, i) => (
+    <section class="franja" style={`background: ${i % 2 ? 'var(--crema)' : 'var(--papel)'};`} aria-labelledby={`tema-${t.id}`}>
+      <div class="contenedor" style="display: flex; flex-direction: column; gap: 28px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between;">
+          <h2 id={`tema-${t.id}`} class="titulo-medio">{t.data.nombre}</h2>
+          <a class="enlace-mono" href={`/temas/${t.id}/`}>El tema entero →</a>
+        </div>
+        <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 28px;">
+          {[...eps].reverse().map((e) => (
+            <a href={`/episodios/${e.id}/`} style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+              <img src={portada(e)} alt="" loading="lazy" width="1280" height="720" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 3px solid var(--tinta);">
+              <span class="etiqueta" style="font-size: 13px; color: var(--granate-claro);">Nº {e.data.numero} · {minutos(e)}</span>
+              <span style="font-size: 26px; font-weight: 800; line-height: 1.15;">{e.data.titulo}</span>
+              <span style="font-size: 18px; line-height: 1.45;">{e.data.idea}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <Carta />
+</Base>

@@ -1,0 +1,14 @@
+---
+// Alta a La carta de Asombro. Envía el correo a Substack (su formulario de alta gratuita).
+// Mientras SITIO.substack esté vacío, el formulario se ve pero no envía nada.
+import { SITIO } from '../config';
+interface Props { id: string; nota?: string }
+const { id, nota = 'La carta de Asombro: una a la semana, gratis, en Substack.' } = Astro.props;
+const activa = Boolean(SITIO.substack);
+---
+<form class="alta" method="post" action={activa ? `https://${SITIO.substack}/api/v1/free?nojs=true` : undefined} target={activa ? '_blank' : undefined}>
+  <label for={id} class="oculto">Tu correo</label>
+  <input id={id} name="email" type="email" autocomplete="email" required placeholder="Tu correo">
+  <button type="submit" disabled={!activa}>Quiero asombrarme</button>
+</form>
+<p class="alta-nota">{activa ? nota : 'La carta de Asombro empieza muy pronto.'}</p>

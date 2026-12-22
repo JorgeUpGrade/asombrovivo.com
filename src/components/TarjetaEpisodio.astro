@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { ep: CollectionEntry<'episodios'> }
+const { ep } = Astro.props;
+const nombres = { asombro: 'Asombro', libertad: 'Libertad', aburrimiento: 'Aburrimiento' };
+---
+<a class="tarjeta tarjeta-crema" href={`/episodios/${ep.id}/`}>
+  <span class="num" style="color: var(--granate-claro);">Nº {ep.data.numero} · {nombres[ep.data.tema]}</span>
+  <span class="nombre">{ep.data.titulo}</span>
+  <p style="color: #3a3350;">{ep.data.idea}</p>
+</a>

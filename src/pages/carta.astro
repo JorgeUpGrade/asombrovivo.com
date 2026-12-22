@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Alta from '../components/Alta.astro';
+import { migas } from '../lib/datos';
+const descripcion = 'La carta de Asombro: cada semana, en tu correo, una idea que cambia cómo miras algo, una historia para la sobremesa y una pequeña invitación. Gratis.';
+const preguntas = [
+  ['¿Qué trae?', 'La semana que sale episodio, el episodio contado de otra forma. La semana siguiente, una palabra que esconde otra, una historia para la sobremesa y una pequeña invitación.'],
+  ['¿Cada cuánto llega?', 'Una vez a la semana.'],
+  ['¿Cuesta algo?', 'No. Es gratis.'],
+  ['¿Y si me canso?', 'Te das de baja con un clic desde cualquier carta.'],
+];
+---
+<Base titulo="La carta de Asombro · newsletter semanal" descripcion={descripcion} esquema={migas([['Inicio', '/'], ['La carta', '/carta/']])}>
+  <section class="franja sobre-oscuro" style="background: var(--noche); color: var(--crema);">
+    <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 24px;">
+      <p class="etiqueta" style="margin: 0; color: var(--oro);">Newsletter</p>
+      <h1 class="titulo-grande" style="font-size: clamp(52px, 8vw, 96px);">La carta de Asombro</h1>
+      <p class="entradilla">Cada semana, en tu correo: una idea que cambia cómo miras algo, una historia para contar en la sobremesa y una pequeña invitación.</p>
+      <Alta id="correo-pagina-carta" />
+    </div>
+  </section>
+  <section class="franja" style="background: var(--crema);" aria-labelledby="preguntas">
+    <div class="contenedor estrecho" style="display: flex; flex-direction: column; gap: 24px;">
+      <h2 id="preguntas" class="titulo-medio">Lo que preguntas</h2>
+      <dl style="margin: 0; display: flex; flex-direction: column; gap: 22px;">
+        {preguntas.map(([p, r]) => (<div><dt style="font-size: 24px; font-weight: 800;">{p}</dt><dd style="margin: 4px 0 0; font-size: 20px;">{r}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+</Base>

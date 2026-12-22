@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Carta from '../../components/Carta.astro';
+import { temas, episodios, migas } from '../../lib/datos';
+const lista = await temas();
+const eps = await episodios();
+const descripcion = 'Los grandes temas de Asombro: el asombro, la libertad y el aburrimiento, contados con filosofía, ciencia e historia.';
+---
+<Base titulo="Temas · Asombro" descripcion={descripcion} esquema={migas([['Inicio', '/'], ['Temas', '/temas/']])}>
+  <section class="franja sobre-oscuro" style="background: var(--granate); color: var(--crema);">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 36px;">
+      <h1 class="titulo-grande">Los grandes temas</h1>
+      <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));">
+        {lista.map((t) => (
+          <a class="tarjeta" href={`/temas/${t.id}/`} style="background: var(--granate-claro); padding: 30px;">
+            <span class="num" style="color: var(--yema);">{eps.filter((e) => e.data.tema === t.id).length} episodios</span>
+            <span style="font-size: 40px; font-weight: 900; line-height: 1;">{t.data.nombre}</span>
+            <p style="font-size: 19px;">{t.data.pregunta}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin: 0; font-size: 20px; font-style: italic;">Y los que vienen: el tiempo, la soledad, el deseo, el miedo, la muerte.</p>
+    </div>
+  </section>
+  <Carta />
+</Base>

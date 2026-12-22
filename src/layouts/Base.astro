@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { SITIO } from '../config';
+
+interface Props {
+  titulo: string;          // ya completo, p. ej. «Aburrimiento y creatividad · Asombro»
+  descripcion: string;
+  tipo?: 'website' | 'article';
+  esquema?: object | object[];
+  sinCabecera?: boolean;
+}
+const { titulo, descripcion, tipo = 'website', esquema, sinCabecera = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, SITIO.url).href;
+const ruta = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'inicio';
+const imagen = new URL(`/og/${ruta}.png`, SITIO.url).href;
+const datos = esquema ? (Array.isArray(esquema) ? esquema : [esquema]) : [];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion}>
+  <link rel="canonical" href={canonica}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <meta name="theme-color" content="#E8553A">
+  <meta property="og:site_name" content="Asombro">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content={tipo}>
+  <meta property="og:title" content={titulo}>
+  <meta property="og:description" content={descripcion}>
+  <meta property="og:url" content={canonica}>
+  <meta property="og:image" content={imagen}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  {SITIO.goatcounter && (
+    <script data-goatcounter={`https://${SITIO.goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+  )}
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  {!sinCabecera && <Cabecera />}
+  <main id="contenido">
+    <slot />
+  </main>
+  <Pie />
+</body>
+</html>

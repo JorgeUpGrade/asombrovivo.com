@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Carta from '../../components/Carta.astro';
+import TarjetaEpisodio from '../../components/TarjetaEpisodio.astro';
+import { temas, episodios, palabras, SERIE, migas } from '../../lib/datos';
+
+export async function getStaticPaths() {
+  return (await temas()).map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const { Content } = await render(t);
+const eps = (await episodios()).filter((e) => e.data.tema === t.id).reverse();
+const suyas = (await palabras()).filter((p) => eps.some((e) => e.id === p.data.episodio));
+const esquema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${t.data.nombre} · Asombro`, description: t.data.descripcion, inLanguage: 'es', isPartOf: SERIE },
+  migas([['Inicio', '/'], ['Temas', '/temas/'], [t.data.nombre, `/temas/${t.id}/`]]),
+];
+---
+<Base titulo={`${t.data.nombre}: filosofía, ciencia e historia · Asombro`} descripcion={t.data.descripcion} esquema={esquema}>
+  <section class="franja sobre-oscuro" style="background: var(--granate); color: var(--crema);">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 18px;">
+      <p class="etiqueta" style="margin: 0; color: var(--yema);"><a href="/temas/">Temas</a></p>
+      <h1 class="titulo-grande" style="font-size: clamp(52px, 8vw, 96px);">{t.data.nombre}</h1>
+      <p class="entradilla" style="max-width: 760px;">{t.data.pregunta}</p>
+    </div>
+  </section>
+  <section class="franja" style="background: var(--crema);">
+    <div class="contenedor estrecho prosa"><Content /></div>
+  </section>
+  <section class="franja" style="background: var(--yema);" aria-labelledby="sus-episodios">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 28px;">
+      <h2 id="sus-episodios" class="titulo-medio">Los episodios</h2>
+      <div class="rejilla">{eps.map((e) => <TarjetaEpisodio ep={e} />)}</div>
+    </div>
+  </section>
+  {suyas.length > 0 && (
+    <section class="franja" style="background: var(--rosa); color: var(--granate);" aria-labelledby="sus-palabras">
+      <div class="contenedor" style="display: flex; flex-direction: column; gap: 28px;">
+        <h2 id="sus-palabras" class="titulo-medio">Palabras de este tema</h2>
+        <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));">
+          {suyas.map((p) => (
+            <a class="tarjeta tarjeta-borde" href={`/palabras/${p.id}/`}>
+              <span style="font-size: 24px; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere;">{p.data.palabra}</span>
+              <span style="font-family: var(--mono); font-size: 14px;">{p.data.origen}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Carta />
+</Base>

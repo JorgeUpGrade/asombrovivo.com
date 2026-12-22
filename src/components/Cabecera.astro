@@ -1,0 +1,20 @@
+---
+const actual = Astro.url.pathname;
+const enlaces = [
+  { href: '/episodios/', texto: 'Episodios' },
+  { href: '/temas/', texto: 'Temas' },
+  { href: '/palabras/', texto: 'Palabras' },
+  { href: '/manifiesto/', texto: 'Manifiesto' },
+];
+---
+<header class="cabecera">
+  <nav class="contenedor" aria-label="Principal">
+    <a class="logo" href="/" aria-label="Asombro, inicio"><img src="/img/logo-crema.png" alt="asombro" width="1000" height="462"></a>
+    <ul class="menu">
+      {enlaces.map((e) => (
+        <li><a href={e.href} aria-current={actual.startsWith(e.href) ? 'page' : undefined}>{e.texto}</a></li>
+      ))}
+    </ul>
+    <a class="boton boton-lleno" href="/carta/">La carta</a>
+  </nav>
+</header>

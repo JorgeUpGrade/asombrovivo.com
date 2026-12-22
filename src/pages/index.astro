@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Alta from '../components/Alta.astro';
+import Carta from '../components/Carta.astro';
+import TarjetaEpisodio from '../components/TarjetaEpisodio.astro';
+import { SITIO } from '../config';
+import { episodios, temas, palabras, portada, minutos, NOMBRE_TEMA, SERIE } from '../lib/datos';
+
+const eps = await episodios();
+const [ultimo, ...anteriores] = eps;
+const listaTemas = await temas();
+// En portada, una mezcla de episodios: primero estas, luego el resto.
+const DESTACADAS = ['asombro', 'aburrir', 'entusiasmo', 'escuela', 'arcoiris'];
+const todasPalabras = await palabras();
+const listaPalabras = [
+  ...DESTACADAS.map((id) => todasPalabras.find((p) => p.id === id)).filter((p) => p !== undefined),
+  ...todasPalabras.filter((p) => !DESTACADAS.includes(p.id)),
+].slice(0, 5);
+const r = SITIO.redes;
+
+const esquema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Asombro', url: SITIO.url, inLanguage: 'es', description: SITIO.descripcion },
+  {
+    '@context': 'https://schema.org',
+    ...SERIE,
+    description: SITIO.descripcion,
+    image: `${SITIO.url}/og/inicio.png`,
+    sameAs: Object.values(r).filter(Boolean),
+  },
+];
+---
+<Base titulo="Asombro · Contagiamos curiosidad y entusiasmo al mundo" descripcion={SITIO.descripcion} esquema={esquema}>
+
+  <section class="cartel" aria-labelledby="lema">
+    <svg class="sol" viewBox="0 0 800 640" aria-hidden="true">
+      <circle cx="450" cy="560" r="400" fill="#FBEFDF" fill-opacity=".07"/><circle cx="450" cy="560" r="300" fill="#FBEFDF" fill-opacity=".1"/><circle cx="450" cy="560" r="200" fill="#FFC93C"/>
+      <g fill="#1F1A3A" stroke="#1F1A3A" stroke-linecap="round" transform="translate(262 560) scale(0.85)"><circle cx="20.5" cy="8.5" r="6.8" stroke="none"/><path d="M12 19.5 Q20 15 28.5 19.5 L30 50 Q20 53 10 50 Z" stroke="none"/><line x1="16.5" y1="50" x2="13.5" y2="95" stroke-width="6"/><line x1="23.5" y1="50" x2="26.5" y2="95" stroke-width="6"/><line x1="27.5" y1="22" x2="40" y2="-2" stroke-width="5"/><line x1="13" y1="22" x2="11.2" y2="48" stroke-width="5"/></g>
+      <g fill="#FBEFDF"><path d="M590 50 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/><path d="M700 170 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M330 120 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/></g>
+    </svg>
+    <svg class="horizonte" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="130" fill="#8E3530"/><g stroke="#5E1F22" stroke-width="3"><line x1="0" y1="20" x2="1440" y2="20"/><line x1="0" y1="42" x2="1440" y2="42"/><line x1="0" y1="66" x2="1440" y2="66"/><line x1="0" y1="92" x2="1440" y2="92"/><line x1="0" y1="120" x2="1440" y2="120"/></g></svg>
+    <div class="contenedor dentro">
+      <h1 id="lema">
+        <span class="cursiva">contagiamos</span>
+        <span class="monumental">Curiosidad<br>y entusiasmo</span>
+        <span class="cursiva">al mundo.</span>
+      </h1>
+      <p class="conectado">Todo lo que sabemos está conectado.<br>Conocer es dar las gracias por estar vivo.</p>
+      <Alta id="correo-cartel" />
+    </div>
+  </section>
+
+  <section class="franja" style="background: var(--papel);" aria-labelledby="promesa">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 32px;">
+      <h2 id="promesa" class="etiqueta" style="margin: 0; font-weight: 500; font-size: 18px;">Asombro es un videopodcast. Cada episodio te deja</h2>
+      <ol class="rejilla" style="list-style: none; margin: 0; padding: 0; gap: 32px;">
+        <li><span style="display: block; font-size: 64px; font-weight: 900; line-height: 1;">1</span><p style="margin: 8px 0 0; font-size: 26px; line-height: 1.25; font-weight: 600;">una idea que cambia cómo miras algo,</p></li>
+        <li><span style="display: block; font-size: 64px; font-weight: 900; line-height: 1;">2</span><p style="margin: 8px 0 0; font-size: 26px; line-height: 1.25; font-weight: 600;">dos o tres historias, datos o autores para contar en la sobremesa,</p></li>
+        <li><span style="display: block; font-size: 64px; font-weight: 900; line-height: 1;">3</span><p style="margin: 8px 0 0; font-size: 26px; line-height: 1.25; font-weight: 600;">y una pequeña invitación para la semana.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  {ultimo && (
+    <section class="franja" style="background: var(--yema);" aria-labelledby="ultimo">
+      <div class="contenedor" style="display: flex; flex-direction: column; gap: 40px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+          <a href={`/episodios/${ultimo.id}/`} style="flex: 1 1 480px; min-width: 0;">
+            <img src={portada(ultimo)} alt={`Miniatura del episodio ${ultimo.data.numero}`} width="1280" height="720" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 3px solid var(--tinta);">
+          </a>
+          <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+            <p class="etiqueta" style="margin: 0; color: var(--granate);">Último episodio · Nº {ultimo.data.numero} · {minutos(ultimo)}</p>
+            <h2 id="ultimo" class="titulo-grande" style="font-size: clamp(40px, 5vw, 60px);">{ultimo.data.titulo}</h2>
+            <p style="margin: 0; font-size: 22px; line-height: 1.4;">{ultimo.data.idea}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a class="boton boton-lleno" href={`/episodios/${ultimo.id}/`}>Ver el episodio</a>
+              <a class="boton" href={`https://www.youtube.com/watch?v=${ultimo.data.youtube}`}>En YouTube</a>
+              {r.spotify && <a class="boton" href={r.spotify}>En Spotify</a>}
+            </div>
+          </div>
+        </div>
+        {anteriores.length > 0 && (
+          <div class="rejilla">
+            {anteriores.map((ep) => <TarjetaEpisodio ep={ep} />)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="franja" style="background: var(--rosa); color: var(--granate);" aria-labelledby="palabras">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 36px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between;">
+        <h2 id="palabras" class="titulo-grande">Palabras que esconden otra</h2>
+        <a class="enlace-mono" href="/palabras/">Todo el glosario →</a>
+      </div>
+      <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));">
+        {listaPalabras.map((p) => (
+          <a class="tarjeta tarjeta-borde" href={`/palabras/${p.id}/`} style="min-height: 200px; gap: 12px;">
+            <span style="font-size: 25px; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere;">{p.data.palabra}</span>
+            <span style="font-family: var(--mono); font-size: 14px;">{p.data.origen}</span>
+            <p style="font-style: italic;">{p.data.antes}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="franja sobre-oscuro" style="background: var(--granate); color: var(--crema);" aria-labelledby="temas">
+    <div class="contenedor" style="display: flex; flex-direction: column; gap: 36px;">
+      <h2 id="temas" class="titulo-grande">Los grandes temas</h2>
+      <div class="rejilla" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));">
+        {listaTemas.map((t) => {
+          const suyos = eps.filter((e) => e.data.tema === t.id).map((e) => e.data.numero).reverse();
+          return (
+            <a class="tarjeta" href={`/temas/${t.id}/`} style="background: var(--granate-claro); padding: 28px;">
+              <span class="num" style="color: var(--yema);">Nº {suyos.join(' y ')}</span>
+              <span style="font-size: 38px; font-weight: 900; line-height: 1;">{t.data.nombre}</span>
+              <p style="font-size: 18px;">{t.data.pregunta}</p>
+            </a>
+          );
+        })}
+      </div>
+      <p style="margin: 0; font-size: 20px; font-style: italic;">Y los que vienen: el tiempo, la soledad, el deseo, el miedo, la muerte.</p>
+    </div>
+  </section>
+
+  <section class="franja sobre-oscuro" style="background: var(--tinta); color: var(--crema); position: relative; overflow: hidden;" aria-labelledby="vivo">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMin slice" style="position: absolute; inset: 0 0 auto 0; width: 100%; height: 300px;" aria-hidden="true"><g fill="#C79A3A"><circle cx="120" cy="60" r="2.5"/><circle cx="380" cy="140" r="1.8"/><circle cx="640" cy="40" r="2.2"/><circle cx="910" cy="110" r="1.6"/><circle cx="1180" cy="50" r="2.8"/><circle cx="1330" cy="180" r="1.8"/><circle cx="240" cy="220" r="1.5"/><circle cx="780" cy="230" r="2"/></g></svg>
+    <div class="contenedor" style="position: relative; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 40px;">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+        <p class="etiqueta" style="margin: 0; color: var(--oro);">Manifiesto</p>
+        <h2 id="vivo" class="titulo-grande" style="font-size: clamp(52px, 7vw, 84px);">Asombro vivo</h2>
+        <p class="entradilla">Somos gente que se asombra. Que pregunta antes de opinar, que celebra lo que no sabe y que comparte lo que aprende.</p>
+        <p style="margin: 0; font-size: 20px; max-width: 620px;">Asombrarse daba miedo: en el castellano medieval, asombrar era espantar. Nosotros elegimos lo otro, la maravilla. Mirar arriba, quedarse un rato con una pregunta y salir con ganas.</p>
+        <a class="enlace-mono" href="/manifiesto/" style="color: var(--yema);">Leer el manifiesto →</a>
+      </div>
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; justify-content: center;">
+        <svg viewBox="-60 -60 240 360" style="width: 100%; max-width: 300px; height: auto;" aria-hidden="true"><defs><clipPath id="camino"><path d="M48 116 Q60 110 72 116 L104 272 Q60 306 16 272 Z"/></clipPath></defs><circle cx="60" cy="50" r="96" fill="#C79A3A" fill-opacity=".14"/><circle cx="60" cy="50" r="68" fill="#C79A3A" fill-opacity=".22"/><circle cx="60" cy="50" r="40" fill="#FBEFDF"/><path d="M48 116 Q60 110 72 116 L104 272 Q60 306 16 272 Z" fill="#2C2655"/><polygon points="57.5,112 62.5,112 88,300 32,300" fill="#C79A3A" clip-path="url(#camino)"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <Carta />
+</Base>
