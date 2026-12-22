@@ -10,7 +10,7 @@ export const YOUTUBE: Record<string, { fecha: string; segundos: number }> = {
   GdZL3T_WfPg: { fecha: '2026-12-09T14:07:58-08:00', segundos: 1468 },
 };
 
-// Miniaturas propias; las demás salen de YouTube.
+// Miniaturas propias, en public/img. Añade la de cada episodio nuevo.
 const PORTADAS: Record<string, string> = {
   '1': '/img/ep01.jpg',
   '1.5': '/img/ep015.jpg',
@@ -22,7 +22,8 @@ const PORTADAS: Record<string, string> = {
 export const NOMBRE_TEMA = { asombro: 'Asombro', libertad: 'Libertad', aburrimiento: 'Aburrimiento' } as const;
 
 export function portada(ep: CollectionEntry<'episodios'>) {
-  return PORTADAS[ep.data.numero] ?? `https://i.ytimg.com/vi/${ep.data.youtube}/maxresdefault.jpg`;
+  // Sin miniatura propia, la imagen para compartir del episodio: así la web nunca llama a YouTube antes de pulsar.
+  return PORTADAS[ep.data.numero] ?? `/og/episodios/${ep.id}.png`;
 }
 
 export function minutos(ep: CollectionEntry<'episodios'>) {

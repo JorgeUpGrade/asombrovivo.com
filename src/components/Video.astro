@@ -1,7 +1,7 @@
 ---
 // Vídeo de YouTube que solo carga al pulsar: sin cookies ni rastreo hasta entonces.
-interface Props { id: string; titulo: string; portada?: string }
-const { id, titulo, portada = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` } = Astro.props;
+interface Props { id: string; titulo: string; portada: string }
+const { id, titulo, portada } = Astro.props;
 ---
 <div class="video" data-video={id}>
   <img src={portada} alt="" loading="lazy" width="1280" height="720">

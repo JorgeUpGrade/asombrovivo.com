@@ -20,7 +20,7 @@ El diseño y sus decisiones están en `asombro/web/diseno-web.md`, en el Mac de 
 ## Añadir un episodio
 
 1. Un archivo nuevo en `src/content/episodios/`, copiando la forma de uno que ya exista. Solo citas y datos que estén en el guion aprobado.
-2. Su línea en `YOUTUBE` de `src/lib/datos.ts` (fecha y duración del vídeo).
+2. Su línea en `YOUTUBE` de `src/lib/datos.ts` (fecha y duración del vídeo) y su miniatura en `public/img/` y en `PORTADAS`. Sin miniatura propia se usa la imagen para compartir; nunca se carga nada de YouTube antes de pulsar el vídeo, como promete la política de privacidad.
 3. Sus palabras nuevas en `src/content/palabras/`.
 4. Si abre un tema nuevo, su archivo en `src/content/temas/` y su nombre en `NOMBRE_TEMA` y en el `enum` de `src/content.config.ts`.
 
