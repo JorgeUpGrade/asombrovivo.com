@@ -7,7 +7,7 @@ export const SITIO = {
     'Asombro es un videopodcast en español sobre los grandes temas del ser humano, contados con filosofía, ciencia e historia. Cada dos semanas.',
   autor: 'Jorge Vázquez',
   // Dirección de la publicación de Substack, p. ej. 'lacartadeasombro.substack.com'. Vacía hasta que Jorge la cree.
-  substack: '',
+  substack: 'asombrovivo.substack.com',
   // Código de GoatCounter, p. ej. 'asombrovivo'. Vacío: no se cuenta nada.
   goatcounter: '',
   redes: {
